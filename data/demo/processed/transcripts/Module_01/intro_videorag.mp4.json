@@ -1,0 +1,10 @@
+{
+  "source": "Module_01/intro_videorag.mp4",
+  "language": "en",
+  "duration": 92.0,
+  "segments": [
+    {"start": 0.0, "end": 18.0, "text": "Welcome to Module 1 on tri-modal video retrieval."},
+    {"start": 18.5, "end": 44.0, "text": "Instead of sending raw video hours to an LLM, we run Whisper large-v3 on serverless GPUs."},
+    {"start": 51.0, "end": 88.0, "text": "Finally, Reciprocal Rank Fusion merges dense embeddings with deterministic BM25 lexical hits."}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "Module_01/intro_videorag",
+  "captions": [
+    {
+      "filename": "frame_00001.jpg",
+      "timestamp": 25.0,
+      "tool_or_context": "Architecture Diagram",
+      "ocr_text": "dHash Hamming <= 4 -> Drop redundant keyframes (>80% VLM token savings)",
+      "visual_summary": "Pipeline diagram showing perceptual dHash keyframe deduplication prior to VLM OCR."
+    },
+    {
+      "filename": "frame_00002.jpg",
+      "timestamp": 47.5,
+      "tool_or_context": "Code Slide",
+      "ocr_text": "rrf_score = sum(1.0 / (60 + rank))",
+      "visual_summary": "Formula slide shown during speaker pause illustrating Reciprocal Rank Fusion."
+    }
+  ]
+}

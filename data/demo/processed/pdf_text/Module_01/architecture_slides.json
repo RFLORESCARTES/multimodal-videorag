@@ -1,0 +1,8 @@
+{
+  "source": "Module_01/architecture_slides.pdf",
+  "n_pages": 2,
+  "pages": [
+    {"page": 1, "text": "Tri-Modal VideoRAG Overview: Speech + Screen OCR + Slide PDFs."},
+    {"page": 2, "text": "Perceptual dHash keyframe filtering eliminates static slide frames before VLM calls, preserving exact HH:MM:SS timestamps."}
+  ]
+}

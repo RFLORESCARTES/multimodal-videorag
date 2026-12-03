@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-videorag"
+version = "0.2.0"
+description = "Tri-modal VideoRAG engine with perceptual dHash frame deduplication, serverless GPU Whisper, and hybrid BM25 + vector timestamp citations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Raul Flores Cartes"}]
+keywords = [
+  "videorag",
+  "multimodal-rag",
+  "whisper",
+  "modal",
+  "perceptual-hash",
+  "dhash",
+  "bm25",
+  "reciprocal-rank-fusion",
+  "video-search",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pillow>=10.0.0",
+  "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+embeddings = [
+  "chromadb>=0.5.0",
+  "sentence-transformers>=3.0.0",
+]
+pdf = [
+  "pymupdf>=1.24.0",
+]
+vlm = [
+  "google-genai>=1.0.0",
+]
+drive = [
+  "gdown>=5.2.0",
+  "google-api-python-client>=2.100.0",
+  "google-auth-oauthlib>=1.2.0",
+]
+modal = [
+  "modal>=1.0.0",
+]
+full = [
+  "chromadb>=0.5.0",
+  "sentence-transformers>=3.0.0",
+  "pymupdf>=1.24.0",
+  "google-genai>=1.0.0",
+  "gdown>=5.2.0",
+  "google-api-python-client>=2.100.0",
+  "google-auth-oauthlib>=1.2.0",
+  "modal>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/RFLORESCARTES/multimodal-videorag"
+Repository = "https://github.com/RFLORESCARTES/multimodal-videorag"
+Issues = "https://github.com/RFLORESCARTES/multimodal-videorag/issues"
+
+[project.scripts]
+videorag = "videorag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

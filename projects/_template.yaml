@@ -1,0 +1,14 @@
+project_name: my_course
+source_type: local # or "drive"
+local_source_dir: data/my_course/raw
+# drive_folder_id: "YOUR_GOOGLE_DRIVE_FOLDER_ID"
+language: en
+data_dir: data/my_course
+modal_volume: my-course-videorag-data
+text_embedding_model: paraphrase-multilingual-mpnet-base-v2
+clip_embedding_model: clip-ViT-B-32
+vlm_model: gemini-2.5-flash
+window_seconds: 45.0
+overlap_seconds: 10.0
+max_gap_attach_seconds: 15.0
+dhash_max_distance: 4

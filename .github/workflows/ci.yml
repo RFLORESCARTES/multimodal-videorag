@@ -1,0 +1,29 @@
+name: videorag-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e . pytest
+      - run: pytest -v
+      - name: CLI End-to-End Demo Smoke Test
+        run: |
+          videorag index --project demo --backend lite
+          videorag query "perceptual dHash keyframe deduplication" --project demo --backend lite --json > "$RUNNER_TEMP/out.json"
+          python -c 'import json, os; d = json.load(open(os.environ["RUNNER_TEMP"] + "/out.json")); assert len(d["hits"]) >= 1 and ":" in d["hits"][0]["location"]'

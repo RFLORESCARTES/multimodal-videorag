@@ -1,0 +1,13 @@
+project_name: demo
+source_type: local
+local_source_dir: data/demo/raw
+language: en
+data_dir: data/demo
+modal_volume: demo-videorag-data
+text_embedding_model: paraphrase-multilingual-mpnet-base-v2
+clip_embedding_model: clip-ViT-B-32
+vlm_model: gemini-2.5-flash
+window_seconds: 45.0
+overlap_seconds: 10.0
+max_gap_attach_seconds: 15.0
+dhash_max_distance: 4
